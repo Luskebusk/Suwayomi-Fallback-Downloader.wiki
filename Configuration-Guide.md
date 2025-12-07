@@ -47,6 +47,7 @@ volumes:
 |----------|---------|-------------|
 | `CHECK_INTERVAL` | `60` | How often to check for failed downloads (seconds) |
 | `MAX_CONCURRENT_FALLBACKS` | `3` | Maximum parallel fallback downloads |
+| `MAX_SOURCE_RETRY_LOOPS` | `3` | How many times to loop through all sources before giving up |
 | `TITLE_MATCH_THRESHOLD` | `0.85` | Minimum similarity score for manga title matching (0-1) |
 | `DOWNLOAD_WAIT_TIMEOUT` | `300` | Maximum time to wait for downloads (seconds) |
 | `DOWNLOAD_CHECK_INTERVAL` | `5` | How often to check download progress (seconds) |
@@ -55,7 +56,11 @@ volumes:
 ```yaml
 CHECK_INTERVAL: "30"  # Check every 30 seconds
 MAX_CONCURRENT_FALLBACKS: "5"  # Allow 5 parallel fallbacks
+MAX_SOURCE_RETRY_LOOPS: "2"  # Try all sources twice before giving up
 ```
+
+**Source Retry Logic:**
+The script intelligently remembers which sources were tried for each failure and cycles through all available sources multiple times. With 8 sources and `MAX_SOURCE_RETRY_LOOPS: "3"`, the script can attempt up to 24 downloads per failure before giving up.
 
 ### Source Priority
 
