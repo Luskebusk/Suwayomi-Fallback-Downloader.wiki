@@ -18,9 +18,10 @@ All chapters stay organized under their original source - users never know a dif
 
 - **Automatic Recovery** - No manual intervention needed
 - **Parallel Downloads** - Downloads from multiple sources simultaneously
+- **Intelligent Retry System** - Remembers tried sources and cycles through alternatives
 - **Smart Matching** - Finds the correct manga even with title variations
 - **Source Priority** - Configure which sources to try first
-- **File Organization** - Maintains your existing folder structure
+- **File Organization** - Maintains your existing folder structure and source tracking
 - **Docker Ready** - Easy deployment with docker-compose
 - **Fully Configurable** - All settings via environment variables
 
@@ -41,9 +42,14 @@ All chapters stay organized under their original source - users never know a dif
 
 ## Version Information
 
-Current Version: v1.1.0
+Current Version: v1.1.2
 
 The script automatically checks for updates on startup and notifies you when a new version is available.
+
+**Latest improvements:**
+- Intelligent source retry system with configurable loops
+- Original source tracking preserved across retry attempts
+- Enhanced parallel download support
 
 ## About
 
