@@ -201,6 +201,30 @@ MAX_CONCURRENT_FALLBACKS: "5"  # Allow 5 parallel downloads (default: 3)
 - Average connection: `3` (default)
 - Fast connection with many sources: `5-8`
 
+### Source Retry Loops
+
+Control how many times the script cycles through all sources before giving up:
+
+```yaml
+MAX_SOURCE_RETRY_LOOPS: "3"  # Try all sources 3 times (default: 3)
+```
+
+**How it works:**
+- Loop 1: Try MangaDex → Asura → Mangabat → ... (Mangabat fails)
+- Loop 2: Try MangaDex → Asura → MangaFire → ... (MangaFire works!)
+- Result: Success after 2 loops
+
+**Considerations:**
+- Higher values = more persistent recovery
+- With 8 sources and 3 loops = up to 24 download attempts per failure
+- Script remembers which sources already failed and won't retry them within the same loop
+- Original source folder is always preserved regardless of which source succeeds
+
+**Recommended values:**
+- Quick failures: `1` (try each source once)
+- Balanced: `3` (default)
+- Aggressive recovery: `5-10` (keep trying until sources come back online)
+
 ### Title Matching Threshold
 
 Similarity score required to match manga titles:
