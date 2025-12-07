@@ -36,6 +36,7 @@ All chapters stay organized under their original source - users never know a dif
 - [Quick Start Guide](Quick-Start) - Get up and running in 5 minutes
 - [Configuration Guide](Configuration-Guide) - Customize sources and settings
 - [Networking Setup](Networking-Setup) - Connect to your Suwayomi instance
+- [Advanced Configuration](Advanced-Configuration) - Custom sources and performance tuning
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
 
 ## Version Information
