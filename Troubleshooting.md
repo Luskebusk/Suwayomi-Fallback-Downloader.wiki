@@ -237,6 +237,11 @@ CHOWN_GID: "1000"
    - Failed downloads remain in queue
    - Script retries every CHECK_INTERVAL seconds
 
+4. **Increase retry loops:**
+   - Set `MAX_SOURCE_RETRY_LOOPS` higher in docker-compose.yml
+   - Script will cycle through all sources multiple times
+   - Example: `MAX_SOURCE_RETRY_LOOPS: "5"` tries each source up to 5 times
+
 ### Chapter Not Found on Alternative Source
 
 **Symptoms:**
@@ -270,6 +275,11 @@ CHOWN_GID: "1000"
 3. **Wait for source update:**
    - Alternative sources may publish later
    - Script will retry automatically
+
+4. **Check retry loop progress:**
+   - Script remembers which sources were tried
+   - Logs show "Completed loop X/Y, retrying all sources"
+   - Adjust `MAX_SOURCE_RETRY_LOOPS` if needed
 
 ### Downloads Not Being Detected
 
